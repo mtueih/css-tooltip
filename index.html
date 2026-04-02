@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+	<meta charset="UTF-8" />
+	<style>
+		body {
+			padding: 0;
+			margin: 0;
+		}
+
+		.container {
+			margin: 2px;
+			padding: 8em;
+			border: 2px solid lightgray;
+			border-radius: 2px;
+		}
+
+		.box {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			padding: 0.8em;
+			background-color: ghostwhite;
+			border: 2px solid lightgray;
+			border-radius: 2px;
+			/*font-family: serif;*/
+		}
+	</style>
+	<link rel="stylesheet" href="tooltip.css">
+</head>
+
+<body>
+
+	<div class="container">
+		<!-- 将提示文字放在 data-tooltip 属性中 -->
+		<div class="tooltip box" data-tooltip="这是一段提示文字！">
+			请将鼠标悬停在我身上
+		</div>
+
+		<div class="tooltip box" data-tooltip="这是一段提示文字！" style="font-size: 0.8rem">
+			请将鼠标悬停在我身上
+		</div>
+
+		<div class="tooltip box" data-tooltip="这是一段提示文字！" style="font-size: 1.6rem">
+			请将鼠标悬停在我身上
+		</div>
+
+		<div class="tooltip box" data-tooltip="这是一段提示文字！" style="font-size: 3.2rem">
+			请将鼠标悬停在我身上
+		</div>
+
+	</div>
+
+
+</body>
+
+</html>
