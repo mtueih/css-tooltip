@@ -1,42 +1,57 @@
-/* 1. 触发气泡的容器样式 */
+/* 触发悬浮气泡的容器样式 */
 .tooltip {
+	--tooltip-text-color: #fff;
+	--tooltip-bg-color: #333;
 	position: relative;
 	cursor: pointer;
 }
 
+/* 分别用 ::after 和 ::before 伪元素创建气泡方框和箭头 */
 .tooltip::after,
 .tooltip::before {
+	/* 定位，处于父容器上方居中位置 */
 	position: absolute;
 	bottom: 100%;
 	left: 50%;
 	transform: translateX(-50%);
+	/* 初始时隐藏 */
 	opacity: 0;
 	visibility: hidden;
+	/* 过渡动画 */
 	transition: opacity 0.4s ease;
+	/* 防遮挡 */
 	z-index: 1000;
+	/* 字体大小使用相对单位以跟随父元素字体大小动态变化 */
 	font-size: 0.8em;
 }
 
-/* 2. 气泡内容 (::after) 的通用样式 */
+/* 气泡方框 */
 .tooltip::after {
+	/* 从 HTML 的 data-tooltip 属性获取文本 */
 	content: attr(data-tooltip);
-	/* 从HTML的data-tooltip属性获取文本 */
+	/* 经摸索，该值为「.tooltip::before」（气泡箭头）的「border-width」（气泡箭头的边框宽度）
+		（此处为 0.4em）的 2 倍（即 0.8em）再减去 0.1em 时，气泡方框和气泡箭头的连接最协调，
+		因为不做调整时，气泡方框和气泡箭头都处于相对父容器相同远的位置，此时两者混在一起，
+		所以要让气泡方框离的更远些，让气泡箭头露出来，那么露多少呢，那自然是气泡箭头占用的高度，
+		而气泡实际上是通过边框实现的，它实际上占用的高度是边框宽度的 2 倍，
+		但直接使用 2 被会导致连接不紧密，也就是离得太远，所以要减去一点点。
+	*/
 	margin-bottom: 0.7em;
 	padding: 0.8em;
 	border-radius: 2px;
-	background-color: #333;
-	color: #fff;
+	background-color: var(--tooltip-bg-color);
+	color: var(--tooltip-text-color);
 	white-space: nowrap;
 }
 
-/* 3. 气泡箭头 (::before) 的通用样式 */
+/* 气泡箭头 */
 .tooltip::before {
 	content: "";
 	border: 0.4em solid transparent;
-	border-top-color: #333;
+	border-top-color: var(--tooltip-bg-color);
 }
 
-/* 4. 悬停时显示气泡和箭头 */
+/* 悬停时显示气泡和箭头 */
 .tooltip:hover::after,
 .tooltip:hover::before {
 	opacity: 1;
