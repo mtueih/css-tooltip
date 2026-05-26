@@ -1,4 +1,4 @@
-/* 触发悬浮气泡的容器样式 */
+/* Tooltip trigger container */
 .tooltip {
 	--tooltip-text-color: #fff;
 	--tooltip-bg-color: #333;
@@ -6,36 +6,33 @@
 	cursor: pointer;
 }
 
-/* 分别用 ::after 和 ::before 伪元素创建气泡方框和箭头 */
+/* Create tooltip box and arrow using ::after and ::before pseudo-elements */
 .tooltip::after,
 .tooltip::before {
-	/* 定位，处于父容器上方居中位置 */
+	/* Position: centered above the parent element */
 	position: absolute;
 	bottom: 100%;
 	left: 50%;
 	transform: translateX(-50%);
-	/* 初始时隐藏 */
+	/* Initially hidden */
 	opacity: 0;
 	visibility: hidden;
-	/* 过渡动画 */
+	/* Smooth transition animation */
 	transition: opacity 0.4s ease;
-	/* 防遮挡 */
+	/* Prevent being obscured by other elements */
 	z-index: 1000;
-	/* 字体大小使用相对单位以跟随父元素字体大小动态变化 */
+	/* Use relative units for font-size to scale with parent element */
 	font-size: 0.8em;
 }
 
-/* 气泡方框 */
+/* Tooltip box */
 .tooltip::after {
-	/* 从 HTML 的 data-tooltip 属性获取文本 */
+	/* Get text from HTML data-tooltip attribute */
 	content: attr(data-tooltip);
-	/* 经摸索，该值为「.tooltip::before」（气泡箭头）的「border-width」（气泡箭头的边框宽度）
-		（此处为 0.4em）的 2 倍（即 0.8em）再减去 0.1em 时，气泡方框和气泡箭头的连接最协调，
-		因为不做调整时，气泡方框和气泡箭头都处于相对父容器相同远的位置，此时两者混在一起，
-		所以要让气泡方框离的更远些，让气泡箭头露出来，那么露多少呢，那自然是气泡箭头占用的高度，
-		而气泡实际上是通过边框实现的，它实际上占用的高度是边框宽度的 2 倍，
-		但直接使用 2 被会导致连接不紧密，也就是离得太远，所以要减去一点点。
-	*/
+	/* Adjust spacing to properly align with the arrow.
+	   The arrow (::before) has a border-width of 0.4em, so its total height is 0.8em (2 × 0.4em).
+	   Subtracting 0.1em (0.8em - 0.1em = 0.7em) creates optimal visual connection between
+	   the tooltip box and arrow, preventing overlap while maintaining seamless appearance. */
 	margin-bottom: 0.7em;
 	padding: 0.8em;
 	border-radius: 2px;
@@ -44,14 +41,14 @@
 	white-space: nowrap;
 }
 
-/* 气泡箭头 */
+/* Tooltip arrow */
 .tooltip::before {
 	content: "";
 	border: 0.4em solid transparent;
 	border-top-color: var(--tooltip-bg-color);
 }
 
-/* 悬停时显示气泡和箭头 */
+/* Show tooltip and arrow on hover */
 .tooltip:hover::after,
 .tooltip:hover::before {
 	opacity: 1;

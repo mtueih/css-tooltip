@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en-US">
 
 <head>
 	<meta charset="UTF-8" />
@@ -11,11 +11,15 @@
 			margin: 0;
 		}
 
+		.container,
+		.box {
+                    border: 2px solid lightgray;
+                    border-radius: 2px;
+		}
+
 		.container {
-			margin: 2px;
 			padding: 8em;
-			border: 2px solid lightgray;
-			border-radius: 2px;
+			margin: 2px;
 		}
 
 		.box {
@@ -24,8 +28,6 @@
 			justify-content: center;
 			padding: 0.8em;
 			background-color: ghostwhite;
-			border: 2px solid lightgray;
-			border-radius: 2px;
 		}
 	</style>
 	<link rel="stylesheet" href="tooltip.css">
@@ -35,24 +37,23 @@
 
 	<div class="container">
 
-		<div class="tooltip box" data-tooltip="这是一段提示文字！">
-			请将鼠标悬停在我身上
+		<div class="tooltip box" data-tooltip="This is a prompt text!">
+			Please hover your mouse over me
 		</div>
 
-		<div class="tooltip box" data-tooltip="这是一段提示文字！" style="font-size: 0.8rem">
-			请将鼠标悬停在我身上
+		<div class="tooltip box" data-tooltip="This is a prompt text!" style="font-size: 0.8rem">
+			Please hover your mouse over me
 		</div>
 
-		<div class="tooltip box" data-tooltip="这是一段提示文字！" style="font-size: 1.6rem">
-			请将鼠标悬停在我身上
+		<div class="tooltip box" data-tooltip="This is a prompt text!" style="font-size: 1.6rem">
+			Please hover your mouse over me
 		</div>
 
-		<div class="tooltip box" data-tooltip="这是一段提示文字！" style="font-size: 3.2rem">
-			请将鼠标悬停在我身上
+		<div class="tooltip box" data-tooltip="This is a prompt text!" style="font-size: 3.2rem">
+			Please hover your mouse over me
 		</div>
 
 	</div>
-
 
 </body>
 
