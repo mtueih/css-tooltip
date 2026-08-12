@@ -1,10 +1,4 @@
-/*
-This Source Code Form is subject to the terms of the Mozilla Public
-License, v. 2.0. If a copy of the MPL was not distributed with this
-file, You can obtain one at http://mozilla.org/MPL/2.0/.
-*/
-
-/* Tooltip trigger container */
+/* 悬浮气泡触发容器。 */
 .tooltip {
 	--tooltip-text-color: #fff;
 	--tooltip-bg-color: #333;
@@ -12,33 +6,36 @@ file, You can obtain one at http://mozilla.org/MPL/2.0/.
 	cursor: pointer;
 }
 
-/* Create tooltip box and arrow using ::after and ::before pseudo-elements */
+/* 分别使用 ::after 和 ::before 伪元素绘制悬浮气泡的方框和箭头。 */
 .tooltip::after,
 .tooltip::before {
-	/* Position: centered above the parent element */
+	/* 位置：居中于父元素上方。 */
 	position: absolute;
 	bottom: 100%;
 	left: 50%;
 	transform: translateX(-50%);
-	/* Initially hidden */
+	/* 初始时隐藏。 */
 	opacity: 0;
 	visibility: hidden;
-	/* Smooth transition animation */
+	/* 平滑过渡动画。 */
 	transition: opacity 0.4s ease;
-	/* Prevent being obscured by other elements */
+	/* 避免被其他元素遮挡。 */
 	z-index: 1000;
-	/* Use relative units for font-size to scale with parent element */
+	/* 为 font-size 使用相对单位，以便随父元素进行缩放。 */
 	font-size: 0.8em;
 }
 
-/* Tooltip box */
+/* 悬浮气泡的方框。 */
 .tooltip::after {
-	/* Get text from HTML data-tooltip attribute */
+	/* 从 HTML 的 data-tooltip 属性中获取提示文本。 */
 	content: attr(data-tooltip);
-	/* Adjust spacing to properly align with the arrow.
-	   The arrow (::before) has a border-width of 0.4em, so its total height is 0.8em (2 × 0.4em).
-	   Subtracting 0.1em (0.8em - 0.1em = 0.7em) creates optimal visual connection between
-	   the tooltip box and arrow, preventing overlap while maintaining seamless appearance. */
+	/**
+	 * 调整间距，使其与箭头正确对齐。
+	 * 悬浮气泡的箭头（::before）的边框宽度为 0.4em，因此其总高度为 0.8em（2 × 0.4em）;
+	 * 减去 0.1em（0.8em - 0.1em = 0.7em）
+	 * 可在悬浮气泡的方框与箭头之间形成最佳的视觉连接，
+	 * 既避免重叠，又保持外观的无缝衔接。
+     */
 	margin-bottom: 0.7em;
 	padding: 0.8em;
 	border-radius: 2px;
@@ -47,14 +44,14 @@ file, You can obtain one at http://mozilla.org/MPL/2.0/.
 	white-space: nowrap;
 }
 
-/* Tooltip arrow */
+/* 悬浮气泡的箭头。 */
 .tooltip::before {
 	content: "";
 	border: 0.4em solid transparent;
 	border-top-color: var(--tooltip-bg-color);
 }
 
-/* Show tooltip and arrow on hover */
+/* 鼠标悬停时显示悬浮气泡的方框和箭头。 */
 .tooltip:hover::after,
 .tooltip:hover::before {
 	opacity: 1;
